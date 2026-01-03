@@ -1,0 +1,262 @@
+:root {
+    --ink: #1a1a1a;
+    --vermilion: #b22c24; 
+    --border: rgba(0,0,0,0.1);
+}
+
+body {
+    background-color: #222; 
+    background-image: url('image1.png'); 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: "STKaiti", "KaiTi", serif;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.scroll-container {
+    width: 90%;
+    max-width: 650px;
+    padding: 50px 40px;
+    background: rgba(255, 255, 255, 0.7); 
+    box-shadow: 0 0 20px 5px rgba(255, 255, 255, 0.3), 0 10px 30px rgba(0,0,0,0.2);
+    border-radius: 4px;
+    position: relative;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+}
+
+.main-title { 
+    font-size: 3.2rem; 
+    letter-spacing: 12px; 
+    text-align: center; 
+    margin: 0; 
+    font-weight: 900;
+}
+
+.subtitle { 
+    text-align: center; 
+    color: var(--vermilion); 
+    letter-spacing: 6px; 
+    margin-bottom: 40px; 
+    font-size: 1.4rem;
+}
+
+/* --- 交互组件 --- */
+.ink-button {
+    display: block;
+    margin: 30px auto;
+    padding: 12px 50px;
+    background: var(--vermilion);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+    font-family: "STKaiti", serif;
+    box-shadow: 3px 3px 0px #7a1d18;
+    letter-spacing: 10px;
+    text-indent: 10px;
+    transition: 0.3s;
+}
+
+.ink-button:hover {
+    background: var(--ink);
+    transform: scale(1.05);
+}
+
+#q-text { font-size: 1.7rem; line-height: 1.6; margin-bottom: 30px; font-weight: bold; }
+
+.option-btn {
+    display: block; width: 100%; padding: 18px 25px; margin: 12px 0;
+    text-align: left; background: rgba(255,255,255,0.4);
+    border: 1px solid var(--border); cursor: pointer;
+    font-size: 1.2rem; transition: 0.3s; font-family: inherit;
+}
+
+.option-btn:hover { background: var(--ink); color: white; padding-left: 35px; }
+
+.option-btn.selected {
+    background: var(--ink);
+    color: white;
+    border-left: 8px solid var(--vermilion);
+}
+
+/* --- 结果页核心 --- */
+#result-title { 
+    font-size: 3.5rem; 
+    color: var(--vermilion); 
+    margin: 10px 0; 
+    text-align: center;
+    font-weight: bold;
+}
+
+/* 维度分析（雷达图） */
+.radar-mock {
+    height: 180px;
+    width: 180px;
+    background: radial-gradient(circle, rgba(178, 44, 36, 0.05) 0%, rgba(255, 255, 255, 0.8) 70%);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: var(--vermilion);
+    border: 1px solid rgba(178, 44, 36, 0.2);
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.05);
+    margin: 30px auto;
+    position: relative;
+    overflow: visible;
+}
+
+.radar-mock::before {
+    content: "";
+    position: absolute;
+    top: -10px; left: -10px; right: -10px; bottom: -10px;
+    border: 1px dashed rgba(178, 44, 36, 0.3);
+    border-radius: 50%;
+    animation: rotate 20s linear infinite; 
+}
+@keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.radar-mock::after {
+    content: "意象维度分析";
+    position: absolute;
+    bottom: -25px;
+    font-size: 11px;
+    color: #888;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+/* 墨语批语 (横排优化版 - 从右往左) */
+.pi-yu {
+    font-family: "STKaiti", "KaiTi", serif;
+    font-size: 24px;
+    color: var(--ink);
+    writing-mode: horizontal-tb; 
+    display: flex;
+    flex-direction: row-reverse; 
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px; 
+    margin: 50px auto;
+    padding-right: 25px;
+    border-right: 3px double var(--vermilion); 
+    min-height: 200px;
+    position: relative;
+}
+
+.pi-yu p, .pi-yu div {
+    display: block;
+    width: 1.5em; 
+    line-height: 1.6;
+    letter-spacing: 8px; 
+    text-align: center;
+    word-break: break-all;
+}
+
+.pi-yu::before {
+    content: "墨语";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 100px;
+    color: rgba(0,0,0,0.02);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.pi-yu span.punctuation {
+    display: inline-block;
+    transform: translateY(-5px);
+    opacity: 0.6;
+}
+
+/* --- 文章内容样式 --- */
+.analysis-section h4 { background: var(--vermilion); color: white; padding: 5px 15px; display: inline-block; margin-top: 20px; }
+.analysis-section p { line-height: 2; font-size: 1.15rem; margin-top: 10px; color: #000; }
+
+.deep-text {
+    line-height: 2.2;
+    text-align: justify;
+    color: #222;
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+    white-space: normal; 
+}
+
+/* --- 功能性组件 --- */
+.next-step-btn {
+    display: block; width: 80%; margin: 30px auto; padding: 15px;
+    background: var(--ink); color: white; border: none; border-radius: 2px;
+    cursor: pointer; font-weight: bold; letter-spacing: 2px;
+    animation: pulse 2s infinite;
+}
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0,0,0,0.4); }
+    50% { transform: scale(1.03); box-shadow: 0 0 20px 0 rgba(0,0,0,0.2); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0,0,0,0); }
+}
+
+.result-chapter { display: none; animation: fadeIn 0.8s ease; }
+.result-chapter.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.download-btn {
+    width: 100%; padding: 12px; margin-top: 15px;
+    background: transparent; color: var(--ink); border: 1px solid var(--ink);
+    font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: 0.3s;
+}
+.download-btn:hover { background: rgba(44, 62, 80, 0.05); }
+.html2canvas-ignore { display: none !important; }
+
+/* 印章与特殊框 */
+.totem-seal {
+    width: 80px; height: 80px; border: 2px solid var(--vermilion); margin: 10px auto;
+    display: flex; align-items: center; justify-content: center; color: var(--vermilion);
+    font-weight: bold; font-size: 1.2rem; padding: 5px; position: relative;
+    mask-image: linear-gradient(to bottom right, #000 80%, transparent 100%);
+    transform: rotate(-5deg);
+}
+
+.soul-key-box {
+    background: rgba(178, 44, 36, 0.08); border-left: 4px solid var(--vermilion);
+    padding: 20px; margin: 25px 0; font-size: 1.1rem; line-height: 1.8; color: #444;
+}
+.soul-key-box strong { color: var(--vermilion); display: block; margin-bottom: 10px; font-size: 1.2rem; }
+
+.zen-quote {
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    padding: 25px 0; margin: 35px 0; text-align: center; font-style: italic; background: rgba(255,255,255,0.2);
+}
+.zen-quote small { display: block; color: var(--vermilion); font-size: 0.95rem; margin-bottom: 12px; letter-spacing: 5px; }
+.zen-quote p { margin: 0; color: #555; line-height: 1.8; }
+
+.nav-controls {
+    display: flex; justify-content: space-between; margin-top: 30px;
+    border-top: 1px dashed rgba(0,0,0,0.1); padding-top: 20px;
+}
+.nav-btn { background: transparent; border: 1px solid var(--ink); padding: 6px 15px; cursor: pointer; opacity: 0.6; }
+
+.progress-bar { width: 100%; height: 4px; background: rgba(0,0,0,0.1); margin-top: 10px; }
+#progress-fill { height: 100%; background: var(--vermilion); transition: 0.3s; width: 0%; }
+
+/* --- 统一媒体查询 --- */
+@media (max-width: 600px) {
+    .scroll-container { width: 95%; padding: 30px 15px; }
+    #result-title { font-size: 2.6rem; }
+    .pi-yu { 
+        font-size: 20px; 
+        gap: 20px; 
+        padding-right: 15px; 
+        min-height: 180px; 
+    }
+    .radar-mock { height: 150px; width: 150px; }
+}

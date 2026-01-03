@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>观山海·听墨语</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.bootcdn.net/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="scroll-container">
+        <section id="cover">
+            <h1 class="main-title">观山海 · 听墨语</h1>
+            <p class="subtitle">东方意象人格投影测验</p>
+            <div class="intro-box">
+                <p>心如旷野，意如丹青。</p>
+                <p>这六十个瞬间，是你与潜意识的对话。</p>
+            </div>
+            <button class="ink-button" onclick="app.start()">启程</button>
+        </section>
+
+        <section id="quiz" style="display:none;">
+            <div id="question-header">
+                <span id="chapter-name">---</span>
+                <div class="progress-bar"><div id="progress-fill"></div></div>
+            </div>
+            <div id="question-content">
+                <h2 id="q-text">加载中...</h2>
+                <div id="options-list"></div>
+                <div class="nav-controls">
+                    <button class="nav-btn" id="prev-btn" onclick="app.prev()">← 前一页</button>
+                    <button class="nav-btn" id="next-btn" onclick="app.manualNext()">下一页 →</button>
+                </div>
+            </div>
+            <div id="q-counter">1 / 60</div>
+        </section>
+
+        <section id="result" style="display:none;">
+    <div class="result-card" id="capture-area"> <p class="result-prefix">— 观其山海，得其墨语 —</p>
+        <h1 id="result-title">---</h1>
+        
+        <div class="totem-seal">
+            <span id="res-totem">---</span>
+        </div>
+
+        <div id="result-tags">---</div>
+        
+        <div class="pi-yu" id="res-piyu">---</div>
+
+        <hr class="ink-divider">
+        
+        <div class="analysis-content">
+            <div class="analysis-section">
+                <h4>【气韵特质】</h4>
+                <p id="res-portrait" class="deep-text"></p>
+            </div>
+
+            <div class="analysis-section">
+                <h4>【能量磁场】</h4>
+                <p id="res-vibe"></p>
+            </div>
+
+            <div class="analysis-section">
+                <h4>【天赋高光】</h4>
+                <p id="res-talents"></p>
+            </div>
+
+            <div class="soul-key-box">
+                <strong>破局之匙：</strong>
+                <span id="res-soulKey">---</span>
+            </div>
+
+            <div class="analysis-section">
+                <h4>【暗面觉察】</h4>
+                <p id="res-darkSide"></p>
+            </div>
+
+            <div class="analysis-section">
+                <h4>【山海知己】</h4>
+                <p id="res-historical" style="letter-spacing: 2px; font-weight: bold;"></p>
+            </div>
+
+            <div class="zen-quote">
+                <small>生活禅</small>
+                <p id="res-zen">---</p>
+            </div>
+
+            <div class="analysis-section">
+                <h4>【处世建议】</h4>
+                <p id="res-advice"></p>
+            </div>
+
+            <div class="analysis-section">
+                <h4>【缘分伴侣】</h4>
+                <p id="res-partner"></p>
+            </div>
+        </div>
+
+        <div class="html2canvas-ignore">
+            <button class="ink-button" onclick="location.reload()">重绘丹青</button>
+            <button class="download-btn" onclick="app.saveImage()">保存画卷</button>
+        </div>
+    </div>
+</section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
